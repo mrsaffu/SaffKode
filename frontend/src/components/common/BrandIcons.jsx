@@ -1,86 +1,304 @@
-/**
- * BrandIcons.jsx — minimal inline SVG icons for third-party brands
- * (LinkedIn, GitHub, X/Twitter). lucide-react removed all brand/trademark
- * icons from its library, so these are maintained locally instead of
- * depending on icon-package version availability. Each accepts the same
- * `size` prop convention as lucide-react icons for drop-in consistency.
- */
+import * as SimpleIcons from 'react-icons/si';
+import * as FontAwesome6 from 'react-icons/fa6';
+import * as FontAwesome from 'react-icons/fa';
+import * as VscodeIcons from 'react-icons/vsc';
 
-export function LinkedinIcon({ size = 16, ...rest }) {
+import {
+  Network,
+  ShieldCheck,
+  BrainCircuit,
+  Code2,
+  Monitor,
+  Layers,
+  KeyRound,
+  Workflow,
+  Database,
+  Package,
+  Bug,
+  TestTube,
+  Palette,
+  LayoutGrid,
+  Sparkles,
+  Boxes,
+  Globe,
+  Terminal,
+  Server,
+} from 'lucide-react';
+
+// --------------------------------------------------
+// HELPERS
+// --------------------------------------------------
+
+const normalizeName = (name = '') =>
+  String(name)
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+
+const createRegistry = (entries) =>
+  Object.fromEntries(
+    Object.entries(entries).map(([name, config]) => [normalizeName(name), config])
+  );
+
+const brand = (icon, color, fallback = Network, secondaryIcon = null) => ({
+  icon: icon || fallback,
+  color,
+  secondaryIcon,
+});
+
+// --------------------------------------------------
+// ICON REGISTRIES
+// Initialize all registries BEFORE using them.
+// --------------------------------------------------
+
+const SI = {
+  javascript: SimpleIcons.SiJavascript,
+  react: SimpleIcons.SiReact,
+  node: SimpleIcons.SiNodedotjs,
+  express: SimpleIcons.SiExpress,
+  mongodb: SimpleIcons.SiMongodb,
+  typescript: SimpleIcons.SiTypescript,
+  redux: SimpleIcons.SiRedux,
+  html: SimpleIcons.SiHtml5,
+  css: SimpleIcons.SiCss,
+  tailwind: SimpleIcons.SiTailwindcss,
+  git: SimpleIcons.SiGit,
+  github: SimpleIcons.SiGithub,
+  docker: SimpleIcons.SiDocker,
+  postman: SimpleIcons.SiPostman,
+  mysql: SimpleIcons.SiMysql,
+  python: SimpleIcons.SiPython,
+  jwt: SimpleIcons.SiJsonwebtokens,
+  figma: SimpleIcons.SiFigma,
+  vercel: SimpleIcons.SiVercel,
+  notion: SimpleIcons.SiNotion,
+  trello: SimpleIcons.SiTrello,
+  reactRouter: SimpleIcons.SiReactrouter,
+  vite: SimpleIcons.SiVite,
+  framer: SimpleIcons.SiFramer,
+  swiper: SimpleIcons.SiSwiper,
+  reactHookForm: SimpleIcons.SiReacthookform,
+  axios: SimpleIcons.SiAxios,
+  mongoose: SimpleIcons.SiMongoose,
+  githubPages: SimpleIcons.SiGithubpages,
+  npm: SimpleIcons.SiNpm,
+  chrome: SimpleIcons.SiGooglechrome,
+  openai: SimpleIcons.SiOpenai,
+  daisyui: SimpleIcons.SiDaisyui,
+  vscode: SimpleIcons.SiVisualstudiocode,
+};
+
+const FA6 = {
+  aws: FontAwesome6.FaAws,
+  linkedin: FontAwesome6.FaLinkedinIn,
+  github: FontAwesome6.FaGithub,
+  x: FontAwesome6.FaXTwitter,
+  instagram: FontAwesome6.FaInstagram,
+};
+
+const FA = {
+  aws: FontAwesome.FaAws,
+  slack: FontAwesome.FaSlack,
+  linkedin: FontAwesome.FaLinkedinIn,
+  github: FontAwesome.FaGithub,
+  twitter: FontAwesome.FaTwitter,
+  instagram: FontAwesome.FaInstagram,
+};
+
+const VSC = {
+  vscode: VscodeIcons.VscVscode,
+};
+
+// --------------------------------------------------
+// SOCIAL ICONS
+// Used by SocialLinks.jsx
+// --------------------------------------------------
+
+export const LinkedinIcon = FA6.linkedin || FA.linkedin || Network;
+
+export const GithubIcon = FA6.github || FA.github || SI.github || Network;
+
+export const XIcon = FA6.x || FA.twitter || Network;
+
+export const InstagramIcon = FA6.instagram || FA.instagram || Network;
+
+// --------------------------------------------------
+// TECHNICAL SKILLS ICONS
+// --------------------------------------------------
+
+const BRAND_ICONS = {
+  // Frontend
+  JavaScript: brand(SI.javascript, '#F7DF1E', Code2),
+  'React.js': brand(SI.react, '#61DAFB', Code2),
+  HTML5: brand(SI.html, '#E34F26', Code2),
+  CSS3: brand(SI.css, '#1572B6', Code2),
+  'Redux Toolkit': brand(SI.redux, '#764ABC', Layers),
+  TypeScript: brand(SI.typescript, '#3178C6', Code2),
+  'Tailwind CSS': brand(SI.tailwind, '#38BDF8', Palette),
+  'React Router DOM': brand(SI.reactRouter, '#CA4245', Globe),
+  Vite: brand(SI.vite, '#646CFF', Code2),
+  'Framer Motion': brand(SI.framer, '#FFFFFF', Sparkles),
+  'Swiper.js': brand(SI.swiper, '#6332F6', Layers),
+  'React Hook Form': brand(SI.reactHookForm, '#EC5990', LayoutGrid),
+  'Responsive Web Design': brand(null, '#38BDF8', Monitor),
+  'CSS Animations': brand(null, '#E879F9', Sparkles),
+  'Component-Based Architecture': brand(null, '#61DAFB', Boxes),
+
+  // Backend
+  'Node.js': brand(SI.node, '#68A063', Server),
+  'Express.js': brand(SI.express, '#D9DDE3', Server),
+  'RESTful API Development': brand(null, '#2496ED', Network),
+  'JWT Authentication': brand(SI.jwt, '#E34F9B', KeyRound),
+  'Role-Based Access Control': brand(null, '#49C76B', ShieldCheck),
+  'OTP Authentication': brand(null, '#49C76B', KeyRound),
+  'API Integration': brand(null, '#2496ED', Workflow),
+  Axios: brand(SI.axios, '#5A29E4', Network),
+
+  // Database
+  MongoDB: brand(SI.mongodb, '#47A248', Database),
+  Mongoose: brand(SI.mongoose, '#880000', Database),
+  'MongoDB Atlas': brand(SI.mongodb, '#47A248', Database),
+  MySQL: brand(SI.mysql, '#4479A1', Database),
+
+  // Tools and cloud
+  Git: brand(SI.git, '#F05032', Code2),
+  GitHub: brand(SI.github, '#F0F6FC', Code2),
+  Docker: brand(SI.docker, '#2496ED', Boxes),
+  'Docker Compose': brand(SI.docker, '#2496ED', Layers),
+  'AWS EC2': brand(FA6.aws || FA.aws, '#FF9900', Server),
+  Vercel: brand(SI.vercel, '#FFFFFF', Globe),
+  'GitHub Pages': brand(SI.githubPages || SI.github, '#F0F6FC', Globe),
+  npm: brand(SI.npm, '#CB3837', Package),
+
+  // Testing and API
+  Postman: brand(SI.postman, '#FF6C37', TestTube),
+  'API Testing': brand(null, '#FF6C37', TestTube),
+  'Chrome DevTools': brand(SI.chrome, '#4285F4', Bug),
+  'Debugging & Troubleshooting': brand(null, '#F5C542', Bug),
+
+  // UI and design
+  Figma: brand(SI.figma, '#F24E1E', Palette),
+  'UI Implementation': brand(null, '#61DAFB', LayoutGrid),
+  'UI/UX Principles': brand(null, '#A78BFA', Palette),
+
+  // Other
+  Python: brand(SI.python, '#3776AB', Code2),
+  'Generative AI': brand(null, '#10A37F', BrainCircuit),
+};
+
+const NORMALIZED_BRAND_ICONS = createRegistry(BRAND_ICONS);
+
+// --------------------------------------------------
+// SKILL ALIASES
+// --------------------------------------------------
+
+const SKILL_ALIASES = {
+  rbac: 'role based access control',
+  'aws ec2': 'aws ec2',
+  'aws (ec2)': 'aws ec2',
+  'rest apis': 'restful api development',
+  'api development': 'restful api development',
+  'git and github': 'github',
+};
+
+const resolveConfig = (registry, name, aliases = {}) => {
+  const key = normalizeName(name);
+  return registry[aliases[key] || key] || null;
+};
+
+// --------------------------------------------------
+// DEVELOPMENT TOOLS AND PLATFORMS
+// --------------------------------------------------
+
+const TOOL_ICONS = {
+  'Visual Studio Code': brand(VSC.vscode || SI.vscode, '#22A7F0', Code2),
+  'VS Code': brand(VSC.vscode || SI.vscode, '#22A7F0', Code2),
+  Git: brand(SI.git, '#F05032', Code2),
+  GitHub: brand(SI.github, '#F0F6FC', Code2),
+  Postman: brand(SI.postman, '#FF6C37', TestTube),
+  Docker: brand(SI.docker, '#2496ED', Boxes),
+  'Docker Compose': brand(SI.docker, '#2496ED', Layers),
+  'AWS EC2': brand(FA6.aws || FA.aws, '#FF9900', Server),
+  AWS: brand(FA6.aws || FA.aws, '#FF9900', Server),
+  'MongoDB Atlas': brand(SI.mongodb, '#47A248', Database),
+  'MongoDB Compass': brand(SI.mongodb, '#47A248', Database),
+  Vercel: brand(SI.vercel, '#FFFFFF', Globe),
+  'GitHub Pages': brand(SI.githubPages || SI.github, '#F0F6FC', Globe),
+  Figma: brand(SI.figma, '#F24E1E', Palette),
+  Notion: brand(SI.notion, '#FFFFFF', Layers),
+  Slack: brand(FA.slack || FA6.slack, '#E01E5A', Network),
+  Trello: brand(SI.trello, '#579DFF', LayoutGrid),
+  npm: brand(SI.npm, '#CB3837', Package),
+  Vite: brand(SI.vite, '#646CFF', Code2),
+  'Chrome DevTools': brand(SI.chrome, '#4285F4', Bug),
+  'React Router DOM': brand(SI.reactRouter, '#CA4245', Globe),
+  'Framer Motion': brand(SI.framer, '#FFFFFF', Sparkles),
+  'Swiper.js': brand(SI.swiper, '#6332F6', Layers),
+  'React Hook Form': brand(SI.reactHookForm, '#EC5990', LayoutGrid),
+  Axios: brand(SI.axios, '#5A29E4', Network),
+  DaisyUI: brand(SI.daisyui, '#5A0EF8', Palette),
+  'react-icons': brand(null, '#E9D5FF', Network),
+};
+
+const NORMALIZED_TOOL_ICONS = createRegistry(TOOL_ICONS);
+
+// --------------------------------------------------
+// TOOL ALIASES
+// --------------------------------------------------
+
+const TOOL_ALIASES = {
+  'vs code': 'visual studio code',
+  aws: 'aws ec2',
+};
+
+// --------------------------------------------------
+// REUSABLE SKILL ICON
+// Used by SkillCard.jsx
+// --------------------------------------------------
+
+export function BrandIcon({ name, className = '' }) {
+  const config = resolveConfig(NORMALIZED_BRAND_ICONS, name, SKILL_ALIASES);
+
+  const Icon = config?.icon || Network;
+  const SecondaryIcon = config?.secondaryIcon;
+
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
+    <span
+      className={className}
+      style={{ '--brand-color': config?.color || '#F5DF20' }}
       aria-hidden="true"
-      {...rest}
     >
-      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" />
-    </svg>
+      <Icon />
+      {SecondaryIcon && <SecondaryIcon className="brand-icon-secondary" />}
+    </span>
   );
 }
 
-export function GithubIcon({ size = 16, ...rest }) {
+// --------------------------------------------------
+// REUSABLE TOOL ICON
+// Used by ToolsGrid.jsx
+// --------------------------------------------------
+
+export function ToolIcon({ name, className = '' }) {
+  const config = resolveConfig(NORMALIZED_TOOL_ICONS, name, TOOL_ALIASES);
+
+  const Icon = config?.icon || Network;
+
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
+    <Icon
+      className={className}
+      style={{ color: config?.color || '#F5DF20' }}
       aria-hidden="true"
-      {...rest}
-    >
-      <path d="M12 2C6.48 2 2 6.58 2 12.19c0 4.49 2.87 8.3 6.84 9.65.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.51-3.5-.7-3.72-1.34-.13-.33-.68-1.35-1.16-1.63-.4-.22-.97-.75-.01-.76.9-.01 1.54.84 1.76 1.19 1.03 1.75 2.67 1.26 3.32.96.1-.75.4-1.26.72-1.55-2.22-.26-4.55-1.14-4.55-5.05 0-1.11.39-2.03 1.03-2.74-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.32 9.32 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.71 1.03 1.62 1.03 2.74 0 3.92-2.34 4.79-4.57 5.04.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.19C22 6.58 17.52 2 12 2z" />
-    </svg>
+    />
   );
 }
 
-export function XIcon({ size = 16, ...rest }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      {...rest}
-    >
-      <path d="M18.9 2H22l-7.6 8.68L23.4 22h-7.1l-5.55-7.26L4.32 22H1.2l8.13-9.29L1 2h7.28l5.02 6.63L18.9 2zm-1.25 18.17h1.75L7.45 3.73H5.57l12.08 16.44z" />
-    </svg>
-  );
-}
+// --------------------------------------------------
+// EXPORTS
+// --------------------------------------------------
 
-export function InstagramIcon({ size = 16, ...rest }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      aria-hidden="true"
-      {...rest}
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
+export { BRAND_ICONS, TOOL_ICONS };
 
-export function YoutubeIcon({ size = 16, ...rest }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      {...rest}
-    >
-      <path d="M22 12s0-3.2-.41-4.74a2.78 2.78 0 0 0-1.96-1.97C18.09 5 12 5 12 5s-6.09 0-7.63.29a2.78 2.78 0 0 0-1.96 1.97C2 8.8 2 12 2 12s0 3.2.41 4.74c.24.9.98 1.63 1.96 1.97C5.91 19 12 19 12 19s6.09 0 7.63-.29a2.78 2.78 0 0 0 1.96-1.97C22 15.2 22 12 22 12zM10 15.5v-7l6 3.5-6 3.5z" />
-    </svg>
-  );
-}
+export default BRAND_ICONS;

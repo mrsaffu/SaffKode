@@ -1,32 +1,45 @@
-import Section from '../../../components/layout/Section';
-import SectionHeading from '../../../components/layout/SectionHeading';
-import Card from '../../../components/ui/Card';
+import { Wrench, ArrowRight } from 'lucide-react';
 import { Stagger, StaggerItem } from '../../../components/animation';
+import { ToolIcon } from '../../../components/common/BrandIcons';
+import Section from '../../../components/layout/Section';
 import styles from './ToolsGrid.module.css';
 
-/**
- * ToolsGrid — "Tools I Use" tile grid matching the reference. Every tool
- * from GET /api/v1/skills is shown (no pagination needed at 11 items),
- * so there's no "view all" link to a page that wouldn't exist yet.
- */
 function ToolsGrid({ tools = [] }) {
-  if (tools.length === 0) return null;
+  const validTools = tools.filter((tool) => typeof tool === 'string' && tool.trim());
+
+  if (!validTools.length) return null;
 
   return (
     <Section>
-      <SectionHeading eyebrow="Tools I Use" title="Tools I" highlight="Use" />
-      <Stagger className={styles.grid}>
-        {tools.map((tool) => (
-          <StaggerItem key={tool}>
-            <Card padding="sm" className={styles.tile}>
-              <span className={styles.monogram} aria-hidden="true">
-                {tool.charAt(0)}
-              </span>
-              <span className={styles.name}>{tool}</span>
-            </Card>
-          </StaggerItem>
-        ))}
-      </Stagger>
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <div className={styles.heading}>
+            <Wrench className={styles.headingIcon} aria-hidden="true" />
+            <h2 className={styles.title}>Tools I Use</h2>
+          </div>
+
+          <a className={styles.viewAll} href="#tools-grid">
+            <span>View All Tools</span>
+            <ArrowRight className={styles.arrow} aria-hidden="true" />
+          </a>
+        </header>
+
+        <div className={styles.gridAnchor} id="tools-grid">
+          <Stagger className={styles.grid}>
+            {validTools.map((tool) => (
+              <StaggerItem key={tool}>
+                <article className={styles.tile}>
+                  <div className={styles.iconWrapper}>
+                    <ToolIcon name={tool} className={styles.toolIcon} />
+                  </div>
+
+                  <span className={styles.name}>{tool}</span>
+                </article>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </div>
     </Section>
   );
 }

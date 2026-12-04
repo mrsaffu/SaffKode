@@ -1,59 +1,94 @@
-import Section from '../../../components/layout/Section';
-import Badge from '../../../components/ui/Badge';
-import { StatCard } from '../../../components/common';
+import { Briefcase, Code2, Users, TrendingUp } from 'lucide-react';
 import { SlideUp, FadeIn, Stagger, StaggerItem } from '../../../components/animation';
 import styles from './ExperienceHero.module.css';
 
-/**
- * ExperienceHero — headline, quote-card visual, and the 4-stat strip
- * matching the "A Journey of Growth" reference layout. `stats`/`quote`
- * come from GET /api/v1/experience.
- */
+const STAT_ICONS = [Briefcase, Code2, Users, TrendingUp];
+
+function getStatIcon(label, index) {
+  const value = String(label || '').toLowerCase();
+
+  if (value.includes('project') || value.includes('develop')) return Code2;
+  if (value.includes('team') || value.includes('collaborat')) return Users;
+  if (value.includes('learn') || value.includes('continu')) return TrendingUp;
+  if (value.includes('experience') || value.includes('year')) return Briefcase;
+
+  return STAT_ICONS[index] || Briefcase;
+}
+
 function ExperienceHero({ stats = [], quote }) {
   return (
-    <Section spacing="lg">
-      <div className={styles.grid}>
-        <div className={styles.copy}>
-          <FadeIn>
-            <Badge variant="outline">My Experience</Badge>
-          </FadeIn>
+    <section className={styles.heroSection} aria-labelledby="experience-hero-title">
+      {/* Background Grid */}
+      <div className={styles.heroBackdrop} aria-hidden="true" />
 
-          <SlideUp as="h1" delay={0.05} className={styles.headline}>
-            A Journey <span className={styles.highlight}>of Growth</span>
-          </SlideUp>
+      <div className={styles.heroInner}>
+        {/* Main Hero Content */}
+        <div className={styles.heroMain}>
+          {/* Left Content */}
+          <div className={styles.copy}>
+            <FadeIn className={styles.eyebrow}>
+              <span className={styles.eyebrowLine} />
+              <span>My Experience</span>
+            </FadeIn>
 
-          <SlideUp as="p" delay={0.1} className={styles.subhead}>
-            From learning the basics to building real-world applications,
-            here&apos;s a timeline of my professional journey, education,
-            certifications, and key milestones.
-          </SlideUp>
-
-          {quote && (
-            <SlideUp delay={0.15} as="blockquote" className={styles.quoteCard}>
-              <p>&ldquo;{quote}&rdquo;</p>
-              <cite>— Safwan Ahmad</cite>
+            <SlideUp
+              as="h1"
+              delay={0.05}
+              className={styles.headline}
+              id="experience-hero-title"
+            >
+              <span>A Journey</span>
+              <span className={styles.highlight}>of Growth</span>
             </SlideUp>
-          )}
+
+            <SlideUp as="p" delay={0.1} className={styles.subhead}>
+              From learning the basics to building real-world applications, here&apos;s a
+              timeline of my professional journey, education, certifications, and key
+              milestones.
+            </SlideUp>
+
+            {/* Quote Card */}
+            {quote && (
+              <SlideUp delay={0.15} as="blockquote" className={styles.quoteCard}>
+                <span className={styles.quoteMark} aria-hidden="true">
+                  “
+                </span>
+
+                <div className={styles.quoteContent}>
+                  <p>“{quote}”</p>
+                  <cite>— Safwan Ahmad</cite>
+                </div>
+              </SlideUp>
+            )}
+          </div>
         </div>
 
-        <FadeIn delay={0.15} className={styles.visual} aria-hidden="true">
-          <div className={styles.visualGlow} />
-          <div className={styles.visualFrame}>
-            <p className={styles.visualNote}>Experience Builds Better Developers</p>
-          </div>
-        </FadeIn>
-      </div>
+        {/* Statistics */}
+        {stats.length > 0 && (
+          <Stagger className={styles.statGrid}>
+            {stats.slice(0, 4).map((stat, index) => {
+              const Icon = getStatIcon(stat.label, index);
 
-      {stats.length > 0 && (
-        <Stagger className={styles.statGrid}>
-          {stats.map((stat) => (
-            <StaggerItem key={stat.label}>
-              <StatCard value={stat.value} label={stat.label} />
-            </StaggerItem>
-          ))}
-        </Stagger>
-      )}
-    </Section>
+              return (
+                <StaggerItem key={`${stat.label}-${index}`}>
+                  <div className={styles.statItem}>
+                    <div className={styles.statIcon}>
+                      <Icon size={30} strokeWidth={1.9} aria-hidden="true" />
+                    </div>
+
+                    <div className={styles.statText}>
+                      <strong className={styles.statValue}>{stat.value}</strong>
+
+                      <span className={styles.statLabel}>{stat.label}</span>
+                    </div>
+                  </div>
+                </StaggerItem>
+              );
+            })}
+          </Stagger>
+        )}
+      </div>
+    </section>
   );
 }
 

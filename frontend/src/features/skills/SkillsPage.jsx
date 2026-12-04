@@ -3,7 +3,7 @@ import { useApi } from '../../hooks/useApi';
 import { getSkillsOverview } from '../../services/api/skillsApi';
 import PageContainer from '../../components/layout/PageContainer';
 import Section from '../../components/layout/Section';
-import SectionHeading from '../../components/layout/SectionHeading';
+
 import { LoadingState, ErrorState, CTABanner, StatCard } from '../../components/common';
 import { Stagger, StaggerItem } from '../../components/animation';
 import SkillsHero from './sections/SkillsHero';
@@ -11,12 +11,23 @@ import SkillsFilterBar from './sections/SkillsFilterBar';
 import SkillsGrid from './sections/SkillsGrid';
 import ToolsGrid from './sections/ToolsGrid';
 import SoftSkillsAndLearning from './sections/SoftSkillsAndLearning';
+import { Activity, ArrowRight } from 'lucide-react';
+import { Code2, Folder, UserRound, TrendingUp } from 'lucide-react';
 import styles from './SkillsPage.module.css';
 
 /**
  * SkillsPage — Phase 11. Fetches GET /api/v1/skills once; category
  * filtering happens client-side since the full skill set is small.
+ *
+ *
  */
+
+const STAT_ICONS = {
+  Technologies: Code2,
+  'Projects Built': Folder,
+  'Years Experience': UserRound,
+  'Learning Mindset': TrendingUp,
+};
 function SkillsPage() {
   const { data, error, isLoading, retry } = useApi(getSkillsOverview, []);
   const [activeCategory, setActiveCategory] = useState('All Skills');
@@ -47,13 +58,25 @@ function SkillsPage() {
     <main>
       <SkillsHero stats={data?.heroStats} />
 
+      <SkillsFilterBar
+        categories={data?.categories || []}
+        activeCategory={activeCategory}
+        onCategoryChange={setActiveCategory}
+      />
+
       <Section>
-        <SectionHeading eyebrow="Technical Skills" title="Technical" highlight="Skills" />
-        <SkillsFilterBar
-          categories={data?.categories || []}
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-        />
+        <div className={styles.technicalHeader}>
+          <div className={styles.technicalTitle}>
+            <Activity aria-hidden="true" />
+            <h2>Technical Skills</h2>
+          </div>
+
+          <div className={styles.technicalHint}>
+            <span>Core technologies & proficiency</span>
+            <ArrowRight aria-hidden="true" />
+          </div>
+        </div>
+
         <SkillsGrid skills={filteredSkills} />
       </Section>
 
@@ -67,18 +90,25 @@ function SkillsPage() {
       {data?.footerStats?.length > 0 && (
         <Section>
           <Stagger className={styles.footerStatsGrid}>
-            {data.footerStats.map((stat) => (
-              <StaggerItem key={stat.label}>
-                <StatCard value={stat.value} label={stat.label} />
-              </StaggerItem>
-            ))}
+            {data.footerStats.map((stat) => {
+              const Icon = STAT_ICONS[stat.label] || Code2;
+
+              return (
+                <StaggerItem key={stat.label}>
+                  <StatCard icon={<Icon />} value={stat.value} label={stat.label} />
+                </StaggerItem>
+              );
+            })}
           </Stagger>
         </Section>
       )}
 
       <CTABanner
-        title="Have a project in mind?"
-        subtitle="Let's turn your ideas into powerful digital solutions."
+        eyebrow="Let's Build Together"
+        title="Let's Build Something Amazing Together"
+        subtitle="I'm always open to new opportunities, collaborations, or just a tech conversation. Feel free to reach out!"
+        buttonLabel="Let's Talk"
+        to="/contact"
       />
     </main>
   );

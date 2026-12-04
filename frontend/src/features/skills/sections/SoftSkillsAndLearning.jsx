@@ -1,55 +1,99 @@
-import { User, BookOpenCheck, CheckCircle2 } from 'lucide-react';
+import {
+  User,
+  BookOpenCheck,
+  CheckCircle2,
+  Lightbulb,
+  MessageSquare,
+  Users,
+  CalendarCheck,
+  Compass,
+  GraduationCap,
+  Sparkles,
+} from 'lucide-react';
+
 import Section from '../../../components/layout/Section';
-import Badge from '../../../components/ui/Badge';
 import { Stagger, StaggerItem, SlideUp } from '../../../components/animation';
 import styles from './SoftSkillsAndLearning.module.css';
 
-/**
- * SoftSkillsAndLearning — two-column "Soft Skills" / "My Learning
- * Approach" block matching the Skills page reference. `softSkills`/
- * `learningApproach` come from GET /api/v1/skills.
- */
+const SOFT_SKILL_ICONS = {
+  'problem solving': Lightbulb,
+  communication: MessageSquare,
+  'team collaboration': Users,
+  'time management': CalendarCheck,
+  adaptability: Compass,
+  'continuous learning': GraduationCap,
+};
+
 function SoftSkillsAndLearning({ softSkills = [], learningApproach }) {
-  if (softSkills.length === 0 && !learningApproach) return null;
+  const validSkills = Array.isArray(softSkills)
+    ? softSkills.filter((skill) => typeof skill === 'string' && skill.trim())
+    : [];
+
+  const learningItems = Array.isArray(learningApproach?.items)
+    ? learningApproach.items.filter((item) => typeof item === 'string' && item.trim())
+    : [];
+
+  if (!validSkills.length && !learningApproach) return null;
 
   return (
     <Section background="secondary">
       <div className={styles.grid}>
-        <div>
-          <h2 className={styles.title}>
-            <User size={20} /> Soft Skills
-          </h2>
-          <Stagger className={styles.badgeRow}>
-            {softSkills.map((skill) => (
-              <StaggerItem key={skill}>
-                <Badge variant="default" className={styles.badge}>
-                  {skill}
-                </Badge>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
+        {/* LEFT: SOFT SKILLS */}
+        {validSkills.length > 0 && (
+          <section className={styles.softSkillsSection}>
+            <header className={styles.sectionHeader}>
+              <User className={styles.headingIcon} aria-hidden="true" />
+              <h2 className={styles.title}>Soft Skills</h2>
+            </header>
 
+            <Stagger className={styles.skillGrid}>
+              {validSkills.map((skill) => {
+                const Icon = SOFT_SKILL_ICONS[skill.trim().toLowerCase()] || Sparkles;
+
+                return (
+                  <StaggerItem key={skill}>
+                    <article className={styles.skillCard}>
+                      <Icon className={styles.skillIcon} aria-hidden="true" />
+                      <span className={styles.skillName}>{skill}</span>
+                    </article>
+                  </StaggerItem>
+                );
+              })}
+            </Stagger>
+          </section>
+        )}
+
+        {/* RIGHT: LEARNING APPROACH */}
         {learningApproach && (
-          <div>
-            <h2 className={styles.title}>
-              <BookOpenCheck size={20} /> My Learning Approach
-            </h2>
-            <ul className={styles.list}>
-              {learningApproach.items.map((item) => (
-                <li key={item} className={styles.listItem}>
-                  <CheckCircle2 size={16} className={styles.check} aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+          <section className={styles.learningSection}>
+            <div className={styles.learningContent}>
+              <header className={styles.sectionHeader}>
+                <BookOpenCheck className={styles.headingIcon} aria-hidden="true" />
+                <h2 className={styles.title}>My Learning Approach</h2>
+              </header>
+
+              {learningItems.length > 0 && (
+                <Stagger className={styles.list}>
+                  {learningItems.map((item) => (
+                    <StaggerItem key={item}>
+                      <li className={styles.listItem}>
+                        <CheckCircle2 className={styles.check} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    </StaggerItem>
+                  ))}
+                </Stagger>
+              )}
+            </div>
+
+            {/* QUOTE AND SIGNATURE */}
             {learningApproach.quote && (
               <SlideUp as="blockquote" className={styles.quote}>
-                <p>&ldquo;{learningApproach.quote}&rdquo;</p>
-                <cite>— Safwan Ahmad</cite>
+                <p className={styles.quoteText}>&ldquo;{learningApproach.quote}&rdquo;</p>
+                <cite className={styles.signature}>— Safwan Ahmad</cite>
               </SlideUp>
             )}
-          </div>
+          </section>
         )}
       </div>
     </Section>

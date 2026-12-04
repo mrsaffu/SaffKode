@@ -1,4 +1,3 @@
-
 import { BrowserRouter } from 'react-router-dom';
 import ThemeProvider from './ThemeContext';
 import useTheme from '../hooks/useTheme';
@@ -25,17 +24,6 @@ function AppShell() {
   );
 }
 
-/**
- * App.jsx — root application shell.
- *
- * Provider order:
- * BrowserRouter
- *   └── ThemeProvider
- *       └── AppShell
- *
- * React Router future flags opt into v7 route behavior early
- * while maintaining the existing React Router v6 architecture.
- */
 function App() {
   return (
     <BrowserRouter
@@ -52,4 +40,3 @@ function App() {
 }
 
 export default App;
-

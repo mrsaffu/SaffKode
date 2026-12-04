@@ -11,14 +11,14 @@ import ExperiencePage from '../features/experience/ExperiencePage';
 import SkillsPage from '../features/skills/SkillsPage';
 import EducationPage from '../features/education/EducationPage';
 import CertificationsPage from '../features/certifications/CertificationsPage';
+import BlogPage from '../features/blog/BlogPage';
+import ArticlePage from '../features/blog/ArticlePage';
 import NotFoundPage from './NotFoundPage';
 import PlaceholderPage from './PlaceholderPage';
 
 /**
- * AppRoutes — the full route table. Only Home (Phase 5) has a real page
- * component today; every other feature route renders PlaceholderPage
- * until its own phase lands, so navigation and layout work end-to-end
- * without pretending unbuilt features are finished.
+ * AppRoutes — the full route table. Feature pages replace their matching
+ * placeholder routes as they are implemented.
  */
 function AppRoutes() {
   const location = useLocation();
@@ -110,7 +110,7 @@ function AppRoutes() {
           path="/blog"
           element={
             <PageTransition>
-              <PlaceholderPage title="Blog" />
+              <BlogPage />
             </PageTransition>
           }
         />
@@ -118,7 +118,7 @@ function AppRoutes() {
           path="/blog/:slug"
           element={
             <PageTransition>
-              <PlaceholderPage title="Blog Article" />
+              <ArticlePage />
             </PageTransition>
           }
         />

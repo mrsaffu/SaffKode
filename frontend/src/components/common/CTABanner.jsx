@@ -1,23 +1,20 @@
 import { ArrowRight, Rocket, CheckCircle2, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Section from '../layout/Section';
-import Button from '../ui/Button';
 import { Reveal } from '../animation';
 import styles from './CTABanner.module.css';
 
 /**
- * CTABanner — the closing "Let's Build Something..." banner that appears
- * near the bottom of every reference page. Configurable via props instead
- * of duplicating this markup per feature page.
+ * CTABanner — premium portfolio call-to-action.
  *
- * Extended (backward-compatibly — all new props are optional) to support
- * the richer Service Details CTA: an `eyebrow` label, a `checklist` of
- * short trust points, and a secondary "Send an Email" action alongside
- * the primary button.
+ * Backward-compatible props:
+ * eyebrow, title, subtitle, buttonLabel, to,
+ * checklist, email, secondaryLabel.
  */
 function CTABanner({
-  eyebrow,
-  title = "Let's Build Something Amazing Together",
-  subtitle = "I'm always open to new opportunities, collaborations, or just a tech conversation. Feel free to reach out!",
+  eyebrow = "Let's Build Together",
+  title = 'Have a project in mind?',
+  subtitle = "Let's turn your ideas into powerful digital solutions.",
   buttonLabel = "Let's Talk",
   to = '/contact',
   checklist,
@@ -27,35 +24,49 @@ function CTABanner({
   return (
     <Section>
       <Reveal as="div" className={styles.banner}>
-        <span className={styles.iconWrapper} aria-hidden="true">
-          <Rocket size={22} />
-        </span>
-        <div className={styles.copy}>
-          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-          <h2 className={styles.title}>{title}</h2>
-          <p className={styles.subtitle}>{subtitle}</p>
+        {/* LEFT: ROCKET ICON */}
+        <div className={styles.iconRail}>
+          <span className={styles.iconWrapper} aria-hidden="true">
+            <Rocket className={styles.rocketIcon} />
+          </span>
         </div>
 
-        {checklist?.length > 0 && (
-          <ul className={styles.checklist}>
-            {checklist.map((item) => (
-              <li key={item} className={styles.checklistItem}>
-                <CheckCircle2 size={14} className={styles.checkIcon} aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        )}
+        {/* CENTER: CTA CONTENT */}
+        <div className={styles.copy}>
+          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
 
+          <h2 className={styles.title}>{title}</h2>
+
+          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+
+          {checklist?.length > 0 && (
+            <ul className={styles.checklist}>
+              {checklist.map((item) => (
+                <li key={item} className={styles.checklistItem}>
+                  <CheckCircle2 className={styles.checkIcon} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* RIGHT: PRIMARY ACTION */}
         <div className={styles.actions}>
-          <Button to={to} variant="primary" size="lg" icon={<ArrowRight size={18} />}>
-            {buttonLabel}
-          </Button>
+          <Link to={to} className={styles.button}>
+            <span>{buttonLabel}</span>
+            <ArrowRight className={styles.buttonArrow} aria-hidden="true" />
+          </Link>
+
           {email && (
             <div className={styles.emailRow}>
-              {secondaryLabel && <span className={styles.emailLabel}>{secondaryLabel}</span>}
+              {secondaryLabel && (
+                <span className={styles.emailLabel}>{secondaryLabel}</span>
+              )}
+
               <a href={`mailto:${email}`} className={styles.emailLink}>
-                <Mail size={13} aria-hidden="true" /> {email}
+                <Mail aria-hidden="true" />
+                <span>{email}</span>
               </a>
             </div>
           )}
