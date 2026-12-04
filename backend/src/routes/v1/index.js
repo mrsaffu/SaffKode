@@ -9,6 +9,7 @@ import skillsRoutes from './skills.routes.js';
 import educationRoutes from './education.routes.js';
 import certificationsRoutes from './certifications.routes.js';
 import blogsRoutes from './blogs.routes.js';
+import contactRoutes from './contact.routes.js';
 
 /**
  * v1 router — every feature router (portfolio, about, services, projects,
@@ -33,6 +34,7 @@ router.use('/skills', skillsRoutes);
 router.use('/education', educationRoutes);
 router.use('/certifications', certificationsRoutes);
 router.use('/blogs', blogsRoutes);
+router.use('/contact', contactRoutes);
 
 // Additional feature routers are added here in later phases.
 

@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react';
-import { LinkedinIcon, GithubIcon, XIcon, InstagramIcon } from './BrandIcons';
+import { LinkedinIcon, GithubIcon, InstagramIcon } from './BrandIcons';
 import IconButton from '../ui/IconButton';
 import styles from './SocialLinks.module.css';
 
@@ -23,7 +23,7 @@ const SOCIAL_LINKS = [
   {
     key: 'email',
     label: 'Email',
-    href: 'mailto:ahmadsafwan034.com',
+    href: 'mailto:safwanahmad.dev@gmail.com',
     icon: Mail,
   },
   {

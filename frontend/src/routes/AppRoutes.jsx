@@ -13,8 +13,8 @@ import EducationPage from '../features/education/EducationPage';
 import CertificationsPage from '../features/certifications/CertificationsPage';
 import BlogPage from '../features/blog/BlogPage';
 import ArticlePage from '../features/blog/ArticlePage';
+import ContactPage from '../features/contact/ContactPage';
 import NotFoundPage from './NotFoundPage';
-import PlaceholderPage from './PlaceholderPage';
 
 /**
  * AppRoutes — the full route table. Feature pages replace their matching
@@ -126,7 +126,7 @@ function AppRoutes() {
           path="/contact"
           element={
             <PageTransition>
-              <PlaceholderPage title="Contact" />
+              <ContactPage />
             </PageTransition>
           }
         />
