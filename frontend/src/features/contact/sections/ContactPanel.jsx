@@ -10,23 +10,23 @@ import {
   Send,
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../../../components/common/BrandIcons';
+import { CONTACT_EMAIL } from '../../../config/contact';
 import Input from '../../../components/ui/Input';
 import Textarea from '../../../components/ui/Textarea';
 import { submitContactMessage } from '../../../services/api/contactApi';
 import styles from './ContactPanel.module.css';
 
-const EMAIL = 'safwanahmad.dev@gmail.com';
 const PHONE_DISPLAY = '+91 98765 43210';
 const PHONE_VALUE = '+919876543210';
 
 const CONTACT_ITEMS = [
   {
     label: 'Email',
-    value: EMAIL,
+    value: CONTACT_EMAIL,
     description: 'Feel free to drop me an email anytime.',
     icon: Mail,
-    href: `mailto:${EMAIL}`,
-    copyValue: EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
+    copyValue: CONTACT_EMAIL,
   },
   {
     label: 'Phone',
@@ -315,7 +315,7 @@ function ContactPanel() {
               )}
               <span>{status.message}</span>
               {status.type === 'error' && (
-                <a href={`mailto:${EMAIL}`}>Email me directly</a>
+                <a href={`mailto:${CONTACT_EMAIL}`}>Email me directly</a>
               )}
             </div>
           )}

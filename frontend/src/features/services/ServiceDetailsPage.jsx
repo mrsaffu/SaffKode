@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { CONTACT_EMAIL } from '../../config/contact';
 import { useApi } from '../../hooks/useApi';
 import { getServiceBySlug } from '../../services/api/servicesApi';
 import PageContainer from '../../components/layout/PageContainer';
@@ -23,8 +24,6 @@ const CTA_CHECKLIST = [
   'On-time delivery',
   'Long-term support',
 ];
-
-const CONTACT_EMAIL = 'safwanahmad.dev@gmail.com';
 
 /**
  * ServiceDetailsPage — the single reusable case-study-style template for

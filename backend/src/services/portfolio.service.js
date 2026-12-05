@@ -1,4 +1,35 @@
 import * as portfolioData from '../data/portfolio.data.js';
+import projectsService from './projects.service.js';
+
+const FEATURED_PROJECT_LIMIT = 3;
+
+function getFeaturedProjectCards() {
+  return projectsService
+    .getProjects()
+    .projects.filter((project) => project.featured)
+    .slice(0, FEATURED_PROJECT_LIMIT)
+    .map(
+      ({
+        slug,
+        title,
+        category,
+        shortDescription,
+        technologies,
+        featured,
+        heroImage,
+        liveUrl,
+      }) => ({
+        slug,
+        title,
+        category,
+        shortDescription,
+        technologies,
+        featured,
+        heroImage,
+        liveUrl,
+      })
+    );
+}
 
 /**
  * portfolio.service.js — assembles the optimized homepage payload.
@@ -15,7 +46,7 @@ export function getPortfolioOverview() {
     heroStats: portfolioData.heroStats,
     skills: portfolioData.featuredSkills,
     services: portfolioData.featuredServices,
-    projects: portfolioData.featuredProjects,
+    projects: getFeaturedProjectCards(),
     experience: portfolioData.experiencePreview,
     education: portfolioData.educationPreview,
     certifications: portfolioData.certificationsPreview,

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import Card from '../ui/Card';
@@ -11,6 +12,9 @@ import styles from './ProjectCard.module.css';
  * Never duplicate this per page — configure via props/variant instead.
  */
 function ProjectCard({ project, variant = 'default' }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageUrl = project.heroImage || project.image;
+
   return (
     <Card
       as={Link}
@@ -20,6 +24,20 @@ function ProjectCard({ project, variant = 'default' }) {
       className={`${styles.card} ${styles[`variant-${variant}`]}`}
     >
       <div className={styles.thumbnail} aria-hidden="true">
+        {imageUrl && !imageFailed ? (
+          <img
+            className={styles.thumbnailImage}
+            src={imageUrl}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <span className={styles.thumbnailInitial}>
+            {project.title?.charAt(0) || 'P'}
+          </span>
+        )}
         {project.featured && (
           <Badge variant="accent" className={styles.featuredBadge}>
             Featured
@@ -30,7 +48,6 @@ function ProjectCard({ project, variant = 'default' }) {
             <ExternalLink size={14} />
           </span>
         )}
-        <span className={styles.thumbnailInitial}>{project.title.charAt(0)}</span>
       </div>
 
       <div className={styles.body}>

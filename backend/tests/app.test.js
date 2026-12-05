@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { once } from 'node:events';
 import app from '../src/app.js';
+import { getPortfolioOverview } from '../src/services/portfolio.service.js';
+import projectsService from '../src/services/projects.service.js';
 
 let server;
 let baseUrl;
@@ -50,6 +52,32 @@ test('portfolio endpoint returns its static overview', async () => {
   assert.equal(response.status, 200);
   assert.equal(payload.success, true);
   assert.ok(payload.data);
+});
+
+test('homepage project cards match the first three featured Projects API records', () => {
+  const homepageProjects = getPortfolioOverview().projects;
+  const canonicalProjects = projectsService
+    .getProjects()
+    .projects.filter((project) => project.featured)
+    .slice(0, 3);
+
+  assert.equal(homepageProjects.length, 3);
+  assert.deepEqual(
+    homepageProjects.map(({ slug, title, category, shortDescription, technologies }) => ({
+      slug,
+      title,
+      category,
+      shortDescription,
+      technologies,
+    })),
+    canonicalProjects.map(({ slug, title, category, shortDescription, technologies }) => ({
+      slug,
+      title,
+      category,
+      shortDescription,
+      technologies,
+    }))
+  );
 });
 
 test('contact endpoint rejects invalid input without attempting email delivery', async () => {

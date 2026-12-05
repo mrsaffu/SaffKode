@@ -246,39 +246,6 @@ export const featuredServices = [
   },
 ];
 
-export const featuredProjects = [
-  {
-    slug: 'booth-management-system',
-    title: 'Booth Management System',
-    category: 'Full Stack',
-    shortDescription:
-      'A political management platform with hierarchical geography, role-based access control, and scalable APIs.',
-    technologies: ['React', 'Node.js', 'MongoDB', 'RBAC'],
-    featured: true,
-    image:"https://5.imimg.com/data5/FC/UV/OJ/SELLER-11762657/electomaze-shakti-v3-0-polling-booth-management-system.png"
-  },
-  {
-    slug: 'al-qalam-academy',
-    title: 'Al-Qalam Academy',
-    category: 'Web Application',
-    shortDescription:
-      'School management web app with 6+ academic modules and a responsive UI.',
-    technologies: ['React', 'Node.js', 'MongoDB', 'REST API'],
-    featured: false,
-    image:"https://cdn.dribbble.com/userupload/46146780/file/eb5720dab5de37a0cc59b47ea34eca67.png"
-  },
-  {
-    slug: 'bus-booking-system-api',
-    title: 'Bus Booking System API',
-    category: 'APIs & Backend',
-    shortDescription:
-      'Complete booking system with JWT auth, admin APIs, and Docker deployment.',
-    technologies: ['Node.js', 'Express.js', 'MongoDB', 'Docker'],
-    featured: false,
-    image:"https://bos.center/assets/bus-booking/bus-api-og.jpg"
-  },
-];
-
 export const experiencePreview = [
   {
     company: 'Conflux Business Ventures Pvt. Ltd.',
@@ -372,7 +339,6 @@ export default {
   heroStats,
   featuredSkills,
   featuredServices,
-  featuredProjects,
   experiencePreview,
   educationPreview,
   certificationsPreview,
