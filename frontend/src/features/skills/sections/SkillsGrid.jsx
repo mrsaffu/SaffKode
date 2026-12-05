@@ -14,7 +14,7 @@ function SkillsGrid({ skills = [] }) {
 
   return (
     <Stagger className={styles.grid} key={skills.map((skill) => skill.name).join('-')}>
-      {skills.map((skill, index) => (
+      {skills.map((skill) => (
         <StaggerItem key={skill.name}>
           <SkillCard skill={skill} />
         </StaggerItem>

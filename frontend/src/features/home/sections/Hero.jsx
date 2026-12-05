@@ -7,7 +7,7 @@ import { SocialLinks } from '../../../components/common';
 
 import { SlideUp, FadeIn, Stagger, StaggerItem } from '../../../components/animation';
 
-import heroBg from '../../../assets/images/hero/hero.png';
+import heroBg from '../../../assets/images/hero/hero.jpg';
 import heroMobile from '../../../assets/images/hero/hero-mobile.png';
 
 import styles from './Hero.module.css';
@@ -16,7 +16,7 @@ import styles from './Hero.module.css';
  * Hero
  *
  * Desktop / Tablet:
- * - Uses hero.png as the background artwork.
+ * - Uses hero.jpg as the background artwork.
  *
  * Mobile:
  * - Hides the desktop background.

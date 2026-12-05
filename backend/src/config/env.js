@@ -15,7 +15,14 @@ export const env = {
   apiPrefix: process.env.API_PREFIX || '/api/v1',
 
   // Frontend / CORS
-  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  clientOrigins: (
+    process.env.CLIENT_ORIGINS ||
+    process.env.CLIENT_ORIGIN ||
+    'http://localhost:5173'
+  )
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   clientNetworkOrigin: process.env.CLIENT_NETWORK_ORIGIN || '',
 
   // Database
@@ -29,8 +36,7 @@ export const env = {
 
   // Contact form rate limiting
   contactRateLimit: {
-    windowMs:
-      Number(process.env.CONTACT_RATE_LIMIT_WINDOW_MS) || 60 * 60 * 1000,
+    windowMs: Number(process.env.CONTACT_RATE_LIMIT_WINDOW_MS) || 60 * 60 * 1000,
     max: Number(process.env.CONTACT_RATE_LIMIT_MAX) || 5,
   },
 

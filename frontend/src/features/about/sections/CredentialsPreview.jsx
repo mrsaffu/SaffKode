@@ -4,7 +4,6 @@ import {
   Brain,
   BookMarked,
   GraduationCap,
-  Award,
 } from 'lucide-react';
 
 import { Stagger, StaggerItem, SlideUp } from '../../../components/animation';

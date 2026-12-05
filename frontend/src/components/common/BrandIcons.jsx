@@ -21,7 +21,6 @@ import {
   Sparkles,
   Boxes,
   Globe,
-  Terminal,
   Server,
 } from 'lucide-react';
 
@@ -85,9 +84,7 @@ const SI = {
   githubPages: SimpleIcons.SiGithubpages,
   npm: SimpleIcons.SiNpm,
   chrome: SimpleIcons.SiGooglechrome,
-  openai: SimpleIcons.SiOpenai,
   daisyui: SimpleIcons.SiDaisyui,
-  vscode: SimpleIcons.SiVisualstudiocode,
 };
 
 const FA6 = {
@@ -116,13 +113,25 @@ const VSC = {
 // Used by SocialLinks.jsx
 // --------------------------------------------------
 
-export const LinkedinIcon = FA6.linkedin || FA.linkedin || Network;
+export function LinkedinIcon(props) {
+  const Icon = FA6.linkedin || FA.linkedin || Network;
+  return <Icon {...props} />;
+}
 
-export const GithubIcon = FA6.github || FA.github || SI.github || Network;
+export function GithubIcon(props) {
+  const Icon = FA6.github || FA.github || SI.github || Network;
+  return <Icon {...props} />;
+}
 
-export const XIcon = FA6.x || FA.twitter || Network;
+export function XIcon(props) {
+  const Icon = FA6.x || FA.twitter || Network;
+  return <Icon {...props} />;
+}
 
-export const InstagramIcon = FA6.instagram || FA.instagram || Network;
+export function InstagramIcon(props) {
+  const Icon = FA6.instagram || FA.instagram || Network;
+  return <Icon {...props} />;
+}
 
 // --------------------------------------------------
 // TECHNICAL SKILLS ICONS
@@ -294,11 +303,3 @@ export function ToolIcon({ name, className = '' }) {
     />
   );
 }
-
-// --------------------------------------------------
-// EXPORTS
-// --------------------------------------------------
-
-export { BRAND_ICONS, TOOL_ICONS };
-
-export default BRAND_ICONS;

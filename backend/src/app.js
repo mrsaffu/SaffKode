@@ -12,10 +12,12 @@ import { errorHandler } from './middleware/errorHandler.js';
 import healthRoutes from './routes/health.routes.js';
 import v1Routes from './routes/v1/index.js';
 
-
-
 const app = express();
 
+// Vercel forwards the original client address in X-Forwarded-For.
+if (process.env.VERCEL) {
+  app.set('trust proxy', 1);
+}
 
 app.use(
   helmet({
@@ -23,23 +25,17 @@ app.use(
   })
 );
 
-
-
 const allowedOrigins = [
-  env.clientOrigin,
+  ...env.clientOrigins,
   env.clientNetworkOrigin,
   ...(env.nodeEnv === 'development'
-    ? [
-      'http://localhost:5173',
-      'http://127.0.0.1:5173',
-    ]
+    ? ['http://localhost:5173', 'http://127.0.0.1:5173']
     : []),
 ].filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-
       if (!origin) {
         return callback(null, true);
       }
@@ -53,12 +49,7 @@ app.use(
 
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
 
-    allowedHeaders: [
-      'Content-Type',
-      'Authorization',
-    ],
-
-    credentials: true,
+    allowedHeaders: ['Content-Type', 'Authorization'],
 
     optionsSuccessStatus: 204,
   })
@@ -103,11 +94,7 @@ app.use('/health', healthRoutes);
    API V1
    ========================================================= */
 
-app.use(
-  env.apiPrefix,
-  generalLimiter,
-  v1Routes
-);
+app.use(env.apiPrefix, generalLimiter, v1Routes);
 
 /* =========================================================
    ERROR HANDLING

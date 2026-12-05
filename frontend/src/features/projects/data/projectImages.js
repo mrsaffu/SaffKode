@@ -1,17 +1,17 @@
 
-import bmshero from '../../../assets/projects/boothmanagement/BMS-Dashboard.png';
+import bmshero from '../../../assets/projects/boothmanagement/BMS-Dashboard.jpg';
 
 import bmsDashboard from '../../../assets/projects/boothmanagement/bmsdashbord0.jpg';
 import bmsGeography from '../../../assets/projects/boothmanagement/BMS-geography.jpg';
 import bmsMembers from '../../../assets/projects/boothmanagement/BMS-membermanagement.jpg';
 import bmsRoles from '../../../assets/projects/boothmanagement/BMS-role.jpg';
-import bmscomb from '../../../assets/projects/boothmanagement/BTM-combine.png';
+import bmscomb from '../../../assets/projects/boothmanagement/BTM-combine.jpg';
 
 
-import academyDashboard from '../../../assets/projects/boothmanagement/BMS-Dashboard.png';
-import academyAcademics from '../../../assets/projects/boothmanagement/BMS-Dashboard.png';
-import academyAdmissions from '../../../assets/projects/boothmanagement/BMS-Dashboard.png';
-import academyGallery from '../../../assets/projects/boothmanagement/BMS-Dashboard.png';
+import academyDashboard from '../../../assets/projects/boothmanagement/BMS-Dashboard.jpg';
+import academyAcademics from '../../../assets/projects/boothmanagement/BMS-Dashboard.jpg';
+import academyAdmissions from '../../../assets/projects/boothmanagement/BMS-Dashboard.jpg';
+import academyGallery from '../../../assets/projects/boothmanagement/BMS-Dashboard.jpg';
 
 const projectImages = {
     'booth-management-system': {

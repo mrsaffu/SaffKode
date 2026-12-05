@@ -31,8 +31,8 @@ function SkillsFilterBar({ categories = [], activeCategory, onCategoryChange }) 
 
         <FadeIn className={styles.quote} delay={0.1}>
           <p>
-            "The more you learn,
-            <span>the more you can create."</span>
+            &ldquo;The more you learn,
+            <span>the more you can create.&rdquo;</span>
           </p>
           <span className={styles.quoteLine} />
         </FadeIn>

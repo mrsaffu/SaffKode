@@ -279,10 +279,10 @@ function TechStackStrip({
 
     const handleScroll = () => {
       if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
+        window.cancelAnimationFrame(rafRef.current);
       }
 
-      rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = window.requestAnimationFrame(() => {
         const step = getStep();
 
         if (!step) return;
@@ -303,7 +303,7 @@ function TechStackStrip({
       viewport.removeEventListener('scroll', handleScroll);
 
       if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
+        window.cancelAnimationFrame(rafRef.current);
       }
     };
   }, [getStep, maxIndex]);
@@ -323,12 +323,12 @@ function TechStackStrip({
       return undefined;
     }
 
-    const observer = new ResizeObserver(() => {
+    const observer = new window.ResizeObserver(() => {
       const safeIndex = Math.min(currentIndex, Math.max(0, items.length - slidesPerView));
 
       setCurrentIndex(safeIndex);
 
-      requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
         const step = getStep();
 
         if (!step) return;

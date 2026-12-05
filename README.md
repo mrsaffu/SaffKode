@@ -4,8 +4,8 @@ Production-ready full-stack personal portfolio for **Safwan Ahmad**, Full-Stack
 Developer (Delhi, India). Built as a public, read-only application — no
 login, signup, authentication, or admin dashboard.
 
-> **Status:** Phase 1 — Project Setup & Architecture complete. Feature pages
-> (Home, About, Services, Projects, etc.) are implemented in later phases.
+> **Status:** Portfolio pages and the static-data REST API are implemented.
+> Vercel deployment configuration and production verification are documented.
 
 ## Tech Stack
 
@@ -13,9 +13,10 @@ login, signup, authentication, or admin dashboard.
 Framer Motion (animation, added Phase 2), Tailwind-style design tokens
 (added Phase 2).
 
-**Backend:** Node.js, Express.js, MongoDB/Mongoose (added Phase 3), REST API
-under `/api/v1`, centralized error handling, security middleware, rate
-limiting.
+**Backend:** Node.js, Express.js, REST API under `/api/v1`, centralized error
+handling, security middleware, and rate limiting. Portfolio content currently
+comes from static data modules; MongoDB is not required. The contact endpoint
+uses Nodemailer for email delivery.
 
 ## Project Structure
 
@@ -60,9 +61,9 @@ root/
 
 ## Prerequisites
 
-- Node.js ≥ 18
+- Node.js 24.x (the configured deployment runtime)
 - npm ≥ 9
-- A MongoDB Atlas connection string (added when Phase 3 lands)
+- SMTP credentials if the contact form should send messages
 
 ## Installation
 
@@ -119,35 +120,19 @@ envelope:
 Full endpoint list, database models, and API contracts are documented as
 each corresponding phase (3 and onward) is implemented.
 
-## Roadmap / Phases
+## Implemented sections
 
-This project is built incrementally, one phase at a time, with an explicit
-approval gate between phases:
+The site includes Home, About, Services, Projects, Experience, Skills,
+Education, Certifications, Blog, and Contact pages. The API serves read-only
+portfolio data and accepts validated contact form submissions. Deployment
+instructions and the current production checks are in
+[docs/DEPLOYMENT_VERCEL.md](docs/DEPLOYMENT_VERCEL.md).
 
-1. Project Setup & Architecture ✅
-2. Design System & Reusable Components
-3. Backend Foundation
-4. Frontend Foundation
-5. Home Section
-6. About Section
-7. Services Section
-8. Projects Section
-9. Project Details Section
-10. Experience Section
-11. Skills Section
-12. Education Section
-13. Certifications Section
-14. Blog Section
-15. Contact Section
-16. SEO & Performance Optimization
-17. Testing & Security
-18. Production Deployment
+## Deployment
 
-## Deployment (planned)
+The frontend and Express API deploy as two Vercel projects from this repository.
+Follow [the Vercel deployment guide](docs/DEPLOYMENT_VERCEL.md) for project
+settings, environment variables, domain setup, and production verification.
 
-- **Frontend:** Vercel or equivalent
-- **Backend:** Render/Railway/AWS or equivalent
-- **Database:** MongoDB Atlas
-
-Deployment configuration, environment setup, and rollback procedure are
-documented in full during Phase 18.
+The current portfolio data is static and does not require MongoDB. The contact
+form needs valid SMTP credentials configured as backend environment variables.

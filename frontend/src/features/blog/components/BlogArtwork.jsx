@@ -17,10 +17,8 @@ import {
   Cloud,
   Code2,
   Cpu,
-  Database,
   GitBranch,
   Layers3,
-  Network,
   Rocket,
   Server,
   Terminal,
@@ -44,20 +42,7 @@ function BrandIcon({ name, className }) {
   return <Icon className={className} aria-hidden="true" />;
 }
 
-function FloatingBrand({ brand, label, className, delay = 0, reduceMotion }) {
-  return (
-    <motion.div
-      className={`${styles.brandFloat} ${className}`}
-      animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [-3, 2, -3] }}
-      transition={{ duration: 5 + delay, delay, repeat: Infinity, ease: 'easeInOut' }}
-    >
-      <BrandIcon name={brand} className={styles.brandIcon} />
-      <span>{label}</span>
-    </motion.div>
-  );
-}
-
-function MernScene({ art, reduceMotion }) {
+function MernScene() {
   return (
     <div className={styles.mernScene}>
       <div className={styles.mernHub}>

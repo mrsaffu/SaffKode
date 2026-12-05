@@ -5,11 +5,9 @@ import {
 } from 'lucide-react';
 import { FadeIn, SlideUp, Stagger, StaggerItem } from '../../../components/animation';
 import styles from './SkillsHero.module.css';
-import skillsWorkspace from '../../../assets/images/hero/skillHero.png';
+import skillsWorkspace from '../../../assets/images/hero/skillHero.jpg';
 
 const STAT_ICONS = [Users, InfinityIcon, ChartNoAxesColumnIncreasing];
-
-const LEARNING_STEPS = ['LEARN', 'PRACTICE', 'BUILD', 'IMPROVE', 'REPEAT'];
 
 function SkillsHero({ stats = [] }) {
   return (

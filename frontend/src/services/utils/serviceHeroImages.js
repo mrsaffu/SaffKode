@@ -1,11 +1,11 @@
-import webApplicationHero from '../../assets/images/serviceDetails/hero/service-details-hero-bg.png';
-import responsiveFrontendHero from '../../assets/images/serviceDetails/hero/responsive-frontend.png';
-import backendApiHero from '../../assets/images/serviceDetails/hero/BackendAPIDevelopment.png';
-import authenticationHero from '../../assets/images/serviceDetails/hero/Authentication&AccessControl.png';
-import databaseHero from '../../assets/images/serviceDetails/hero/Database Design&Optimization.png';
-import deploymentHero from '../../assets/images/serviceDetails/hero/Deployment & Cloud Solutions.png';
-import maintenanceHero from '../../assets/images/serviceDetails/hero/Maintenance & Support.png';
-import GuidanceHero from '../../assets/images/serviceDetails/hero/Consultation & Technical Guidance.png';
+import webApplicationHero from '../../assets/images/serviceDetails/hero/service-details-hero-bg.jpg';
+import responsiveFrontendHero from '../../assets/images/serviceDetails/hero/responsive-frontend.jpg';
+import backendApiHero from '../../assets/images/serviceDetails/hero/BackendAPIDevelopment.jpg';
+import authenticationHero from '../../assets/images/serviceDetails/hero/Authentication&AccessControl.jpg';
+import databaseHero from '../../assets/images/serviceDetails/hero/Database Design&Optimization.jpg';
+import deploymentHero from '../../assets/images/serviceDetails/hero/Deployment & Cloud Solutions.jpg';
+import maintenanceHero from '../../assets/images/serviceDetails/hero/Maintenance & Support.jpg';
+import GuidanceHero from '../../assets/images/serviceDetails/hero/Consultation & Technical Guidance.jpg';
 
 
 

@@ -5,7 +5,7 @@ import {
   UsersRound,
 } from 'lucide-react';
 import PageContainer from '../../../components/layout/PageContainer';
-import heroImage from '../../../assets/images/hero/hero.png';
+import heroImage from '../../../assets/images/hero/hero.jpg';
 import styles from './ContactHero.module.css';
 
 const BENEFITS = [
